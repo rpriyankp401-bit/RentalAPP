@@ -1,0 +1,43 @@
+/* Minimal fallback styles to provide visible UI when PrimeVue theme is missing */
+:root{
+	--primary: #0d47a1; /* darker primary for contrast */
+	--primary-dark: #0b3a91;
+	--secondary: #1976d2;
+	--surface: #ffffff;
+	--surface-1: #e3f2fd; /* light blue background to avoid all-white */
+	--text: #111827;
+}
+
+body{font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--surface-1); color:var(--text)}
+.login-wrapper{display:flex;height:100vh;align-items:center;justify-content:center}
+.login-card{width:380px;padding:20px;background:var(--surface);border-radius:10px;box-shadow:0 10px 30px rgba(13,71,161,0.12)}
+.p-button, .Button{display:inline-block;padding:8px 12px;background:var(--primary);color:white;border-radius:6px;border:none;cursor:pointer}
+.p-button[disabled]{opacity:0.6}
+.p-inputtext, input.p-inputtext, input{display:block;width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px}
+.sidebar{width:220px;padding:18px;background:var(--primary);position:fixed;left:0;top:0;height:100vh;color:white}
+.sidebar a, .sidebar span, .sidebar button{color:white}
+.main-content{margin-left:240px;padding:20px}
+.card, .Card{background:var(--surface);padding:12px;border-radius:8px;box-shadow:0 6px 16px rgba(2,6,23,0.06)}
+.p-datatable{width:100%;border-collapse:collapse}
+.p-datatable td, .p-datatable th{padding:8px;border-bottom:1px solid #eee}
+.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#eee}
+.tag.danger{background:#ffebee;color:#b71c1c}
+.tag.warning{background:#fff8e1;color:#ff9800}
+.tag.success{background:#e8f5e9;color:#2e7d32}
+/* ensure dropdowns and calendar show reasonably */
+select{padding:8px;border-radius:6px;border:1px solid #ddd;width:100%}
+
+/* small responsive tweaks */
+@media (max-width:600px){.sidebar{display:none}.main-content{margin-left:16px}}
+
+/* Ensure all text inside PrimeVue Card / our login card is visible */
+.login-card, .login-card * {
+	color: var(--text) !important;
+}
+.p-card, .p-card * {
+	color: var(--text) !important;
+}
+.login-card input, .login-card .p-inputtext, .login-card textarea {
+	color: var(--text) !important;
+}
+.login-card ::placeholder { color: #6b7280 !important }
